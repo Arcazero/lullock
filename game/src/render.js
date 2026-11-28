@@ -193,29 +193,30 @@ export function createRenderer(canvas) {
   function drawBreath(world) {
     const phase = world.state.breathPhase;
     const p = world.breathProgress();
-    // The breathing circle: grows as you breathe in, rests, shrinks as you breathe out.
+    // The breathing circle, at the dial's heart: it grows as you breathe in, rests, and
+    // shrinks as you breathe out.
     const radius =
       phase === 'in' ? 60 + 90 * p : phase === 'hold' ? 150 : 150 - 90 * p;
     const alpha = 0.35 + 0.45 * (radius / 150);
     ctx.globalAlpha = alpha;
     ctx.fillStyle = PALETTE.breath;
     ctx.beginPath();
-    ctx.arc(640, 330, radius, 0, Math.PI * 2);
+    ctx.arc(DIAL.centreX, DIAL.centreY, radius, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 0.9;
     ctx.strokeStyle = PALETTE.breath;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(640, 330, 150, 0, Math.PI * 2);
+    ctx.arc(DIAL.centreX, DIAL.centreY, 150, 0, Math.PI * 2);
     ctx.stroke();
     ctx.globalAlpha = 1;
     const word = phase === 'in' ? 'breathe in' : phase === 'hold' ? 'hold' : 'breathe out';
-    drawText(word, 640, 330, 24, '#10131f', 0.85);
+    drawText(word, DIAL.centreX, DIAL.centreY, 24, '#10131f', 0.85);
     drawText(
       `Breath ${world.state.breathIndex + 1} of ${BREATH.breaths}`,
-      640, 560, 17, PALETTE.muted, 0.85,
+      640, 96, 17, PALETTE.muted, 0.85,
     );
-    drawText('The stars are home. Let the night finish the job.', 640, 596, 17, PALETTE.muted, 0.8);
+    drawText('The stars are home. Let the night finish the job.', 640, 648, 17, PALETTE.muted, 0.8);
   }
 
   function drawGoodnight(world) {

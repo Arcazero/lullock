@@ -25,10 +25,11 @@ export function createInput(canvas, world) {
     const y = ((event.clientY - rect.top) / rect.height) * 720;
     const dx = x - DIAL.centreX;
     const dy = y - DIAL.centreY;
-    return {
-      angle: (Math.atan2(dy, dx) * 180) / Math.PI,
-      radius: Math.hypot(dx, dy),
-    };
+    // The dial measures angles clockwise from the top (12 o'clock); atan2 measures them
+    // from the east, so the pointer's angle needs +90 degrees to speak the dial's language.
+    let angle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+    if (angle > 180) angle -= 360;
+    return { angle, radius: Math.hypot(dx, dy) };
   }
 
   function onPointerDown(event) {

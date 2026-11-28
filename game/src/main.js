@@ -28,6 +28,8 @@ const status = document.getElementById('status');
 const world = createWorld(createRandom(seed));
 const renderer = createRenderer(canvas);
 const audio = createAudio();
+// A read-only hook for testing the live game (the world object itself, nothing else).
+window.__lullock = world;
 
 function announce(text) {
   status.textContent = text;
